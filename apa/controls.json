@@ -1,0 +1,148 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa-part.schema.json",
+  "props": {
+    "fmt": {
+      "label": "Fmt",
+      "description": "Which plugin wrapper the instance is running as (the JUCE wrapper type description). Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "type": "string",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "instrument": {
+      "label": "The selected instrument voice.",
+      "type": "number",
+      "values": {
+        "0": "Warm",
+        "1": "Bright",
+        "2": "Punchy",
+        "3": "Deep",
+        "4": "Clean"
+      },
+      "summary": "breakdown"
+    },
+    "curve": {
+      "label": "Curve",
+      "description": "The internal curve in use, or user for a user-made voice. Arrives as \"other\" on this project: the plugin does not pass this text on.",
+      "type": "string",
+      "values": {
+        "other": "Not passed on"
+      }
+    },
+    "user_voicing": {
+      "label": "Whether a user made voice is active.",
+      "type": "number",
+      "values": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "summary": "breakdown"
+    },
+    "depth": {
+      "label": "Depth",
+      "description": "Depth: how strongly the voice is applied.",
+      "type": "number",
+      "unit": "% (0-150, defaul",
+      "summary": "average"
+    },
+    "tilt": {
+      "label": "Tilt: tonal tilt.",
+      "type": "number",
+      "unit": "dB (-12 to 12)",
+      "summary": "average"
+    },
+    "nr": {
+      "label": "Denoise amount.",
+      "type": "number",
+      "unit": "% (0-100, defaul",
+      "summary": "average"
+    },
+    "nr_off": {
+      "label": "Denoise threshold offset.",
+      "type": "number",
+      "unit": "dB (-12 to 12, d",
+      "summary": "average"
+    },
+    "nr_learn": {
+      "label": "Whether it learns the noise floor.",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "bleed": {
+      "label": "Bleed",
+      "description": "Bleed Cancel amount (0 = canceller bypassed).",
+      "type": "number",
+      "unit": "% (0-100)",
+      "summary": "average"
+    },
+    "bleed_taps": {
+      "label": "Bleed filter length as a choice index.",
+      "type": "number",
+      "values": {
+        "0": "Short (256)",
+        "1": "Medium (512)",
+        "2": "Long (1024)",
+        "3": "Very Long (2048)"
+      },
+      "summary": "breakdown"
+    },
+    "bleed_rate": {
+      "label": "Bleed rate",
+      "description": "How fast the bleed filter adapts (not rounded).",
+      "type": "number",
+      "unit": "0.001-0.2 ratio",
+      "summary": "average"
+    },
+    "bleed_align": {
+      "label": "Delay alignment of the bleed reference.",
+      "type": "number",
+      "unit": "ms (0-2000)",
+      "summary": "average"
+    },
+    "bleed_frz": {
+      "label": "Whether the bleed filter is frozen.",
+      "type": "number",
+      "values": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "summary": "breakdown"
+    },
+    "mono": {
+      "label": "Mono Fold on or off.",
+      "type": "number",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "summary": "breakdown"
+    },
+    "out_db": {
+      "label": "Output level.",
+      "type": "number",
+      "unit": "dB (-24 to 24)",
+      "summary": "average"
+    },
+    "sc_live": {
+      "label": "Sc live",
+      "description": "Whether a sidechain (bleed reference) signal is connected.",
+      "type": "number",
+      "values": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "summary": "breakdown"
+    },
+    "bleed_red": {
+      "label": "Bleed red",
+      "description": "How much bleed the canceller is currently removing (engine erle).",
+      "type": "number",
+      "unit": "dB",
+      "summary": "average"
+    }
+  }
+}
