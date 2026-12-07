@@ -192,6 +192,90 @@
               "w": 0.1045,
               "h": 0.0392,
               "label": "Learn noise floor"
+            },
+            {
+              "event": "menu_opened",
+              "prop": "menu",
+              "value": "presets",
+              "shape": "rect",
+              "x": 0.6673,
+              "y": 0.0211,
+              "w": 0.1218,
+              "h": 0.04,
+              "label": "Presets"
+            },
+            {
+              "event": "history_used",
+              "prop": "action",
+              "value": "undo",
+              "shape": "rect",
+              "x": 0.8083,
+              "y": 0.0269,
+              "w": 0.0577,
+              "h": 0.0291,
+              "label": "Undo"
+            },
+            {
+              "event": "history_used",
+              "prop": "action",
+              "value": "redo",
+              "shape": "rect",
+              "x": 0.875,
+              "y": 0.0269,
+              "w": 0.0564,
+              "h": 0.0291,
+              "label": "Redo"
+            },
+            {
+              "event": "menu_opened",
+              "prop": "menu",
+              "value": "voices",
+              "shape": "rect",
+              "x": 0.5596,
+              "y": 0.1315,
+              "w": 0.1423,
+              "h": 0.0509,
+              "label": "Your own voice"
+            },
+            {
+              "event": "view_changed",
+              "prop": "control",
+              "value": "scope_speed",
+              "shape": "ellipse",
+              "x": 0.8263,
+              "y": 0.8328,
+              "w": 0.0462,
+              "h": 0.0523,
+              "label": "Scope speed"
+            },
+            {
+              "event": "view_changed",
+              "prop": "control",
+              "value": "scope_zoom",
+              "shape": "ellipse",
+              "x": 0.9128,
+              "y": 0.8328,
+              "w": 0.0462,
+              "h": 0.0523,
+              "label": "Scope zoom"
+            },
+            {
+              "link": "feedback",
+              "shape": "ellipse",
+              "x": 0.0237,
+              "y": 0.9608,
+              "w": 0.0231,
+              "h": 0.0262,
+              "label": "Ideas"
+            },
+            {
+              "link": "survey",
+              "shape": "ellipse",
+              "x": 0.059,
+              "y": 0.9608,
+              "w": 0.0231,
+              "h": 0.0262,
+              "label": "Listener survey"
             }
           ]
         }
