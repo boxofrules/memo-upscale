@@ -11,7 +11,189 @@
         {
           "file": "images/main.png",
           "alt": "The Memo Upscale interface, main view.",
-          "caption": "Main view"
+          "caption": "Main view",
+          "hotspots": [
+            {
+              "control": "bypass",
+              "shape": "rect",
+              "x": 0.5494,
+              "y": 0.0218,
+              "w": 0.1064,
+              "h": 0.0385,
+              "label": "Bypass"
+            },
+            {
+              "panel": "sys",
+              "shape": "ellipse",
+              "x": 0.9474,
+              "y": 0.0247,
+              "w": 0.0308,
+              "h": 0.0349,
+              "label": "System panel"
+            },
+            {
+              "control": "instrument",
+              "shape": "rect",
+              "x": 0.0205,
+              "y": 0.1315,
+              "w": 0.0968,
+              "h": 0.0509,
+              "label": "Voice: Warm"
+            },
+            {
+              "control": "instrument",
+              "shape": "rect",
+              "x": 0.1282,
+              "y": 0.1315,
+              "w": 0.0968,
+              "h": 0.0509,
+              "label": "Voice: Bright"
+            },
+            {
+              "control": "instrument",
+              "shape": "rect",
+              "x": 0.2359,
+              "y": 0.1315,
+              "w": 0.0968,
+              "h": 0.0509,
+              "label": "Voice: Punchy"
+            },
+            {
+              "control": "instrument",
+              "shape": "rect",
+              "x": 0.3436,
+              "y": 0.1315,
+              "w": 0.0968,
+              "h": 0.0509,
+              "label": "Voice: Deep"
+            },
+            {
+              "control": "instrument",
+              "shape": "rect",
+              "x": 0.4513,
+              "y": 0.1315,
+              "w": 0.0968,
+              "h": 0.0509,
+              "label": "Voice: Clean"
+            },
+            {
+              "control": "target",
+              "shape": "rect",
+              "x": 0.7282,
+              "y": 0.1315,
+              "w": 0.1199,
+              "h": 0.0509,
+              "label": "Target: Mic"
+            },
+            {
+              "control": "target",
+              "shape": "rect",
+              "x": 0.859,
+              "y": 0.1315,
+              "w": 0.1199,
+              "h": 0.0509,
+              "label": "Target: DI"
+            },
+            {
+              "control": "phase",
+              "shape": "rect",
+              "x": 0.459,
+              "y": 0.5145,
+              "w": 0.1231,
+              "h": 0.0363,
+              "label": "Phase flip"
+            },
+            {
+              "control": "depth",
+              "shape": "ellipse",
+              "x": 0.0679,
+              "y": 0.5778,
+              "w": 0.1256,
+              "h": 0.1395,
+              "label": "Depth"
+            },
+            {
+              "control": "tilt",
+              "shape": "ellipse",
+              "x": 0.2436,
+              "y": 0.6105,
+              "w": 0.0865,
+              "h": 0.0945,
+              "label": "Tilt"
+            },
+            {
+              "control": "nr",
+              "shape": "ellipse",
+              "x": 0.3609,
+              "y": 0.6105,
+              "w": 0.0865,
+              "h": 0.0945,
+              "label": "Denoise"
+            },
+            {
+              "control": "output",
+              "shape": "ellipse",
+              "x": 0.4795,
+              "y": 0.6105,
+              "w": 0.0865,
+              "h": 0.0945,
+              "label": "Output"
+            },
+            {
+              "control": "bleed",
+              "shape": "ellipse",
+              "x": 0.6603,
+              "y": 0.6265,
+              "w": 0.05,
+              "h": 0.0567,
+              "label": "Bleed cancel"
+            },
+            {
+              "control": "bleedDelay",
+              "shape": "ellipse",
+              "x": 0.7705,
+              "y": 0.6265,
+              "w": 0.05,
+              "h": 0.0567,
+              "label": "Bleed align"
+            },
+            {
+              "control": "bleedRate",
+              "shape": "ellipse",
+              "x": 0.8808,
+              "y": 0.6265,
+              "w": 0.05,
+              "h": 0.0567,
+              "label": "Bleed adapt"
+            },
+            {
+              "control": "bleedFreeze",
+              "shape": "rect",
+              "x": 0.6314,
+              "y": 0.7398,
+              "w": 0.1045,
+              "h": 0.0392,
+              "label": "Freeze bleed filter"
+            },
+            {
+              "control": "mono",
+              "shape": "rect",
+              "x": 0.7436,
+              "y": 0.7398,
+              "w": 0.1038,
+              "h": 0.0392,
+              "label": "Mono fold"
+            },
+            {
+              "control": "nrLearn",
+              "shape": "rect",
+              "x": 0.8571,
+              "y": 0.7398,
+              "w": 0.1045,
+              "h": 0.0392,
+              "label": "Learn noise floor"
+            }
+          ]
         }
       ]
     }
