@@ -1,0 +1,1111 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sournd/open-plugin-analytics/main/schema/apa.schema.json",
+  "spec": "0.1",
+  "products": {
+    "memo-upscale": {
+      "name": "Memo Upscale",
+      "description": "A phone recording of an instrument, corrected towards a studio signal, with the noise taken out. A free plugin and app.",
+      "url": "https://plugins.boxofrules.com/plugins/memo-upscale",
+      "icon": "icon.png",
+      "images": [
+        {
+          "file": "images/main.png",
+          "alt": "The Memo Upscale interface, main view.",
+          "caption": "Main view"
+        }
+      ]
+    }
+  },
+  "events": {
+    "launched": {
+      "label": "Launched",
+      "description": "The kit started for the first time in this process (once per process, after the user said yes)."
+    },
+    "first_run": {
+      "label": "First run",
+      "description": "The first time the kit has ever run on this machine."
+    },
+    "upgraded": {
+      "label": "Upgraded",
+      "description": "The first launch after the version changed.",
+      "props": {
+        "from": {}
+      }
+    },
+    "crashed": {
+      "label": "Crashed",
+      "description": "The previous run ended without a clean exit; reported at the next launch.",
+      "props": {
+        "seconds": {},
+        "reason": {
+          "values": {
+            "unknown": "Unknown"
+          }
+        },
+        "stage": {}
+      }
+    },
+    "opt_in": {
+      "label": "Analytics turned on",
+      "description": "The user turned sharing back on."
+    },
+    "opt_out": {
+      "label": "Analytics turned off",
+      "description": "The user turned sharing off; the one last event before silence."
+    },
+    "opened": {
+      "label": "Window opened",
+      "description": "A Memo Upscale window (plugin editor or the app window) was opened."
+    },
+    "closed": {
+      "label": "Window closed",
+      "description": "The window was closed; the kit adds how long it was open.",
+      "props": {
+        "seconds": {}
+      }
+    },
+    "panel_opened": {
+      "label": "Panel opened",
+      "description": "A panel inside the window was opened.",
+      "props": {
+        "panel": {}
+      }
+    },
+    "panel_closed": {
+      "label": "Panel closed",
+      "description": "A panel inside the window was closed.",
+      "props": {
+        "panel": {},
+        "seconds": {}
+      }
+    },
+    "control_changed": {
+      "label": "Control moved",
+      "description": "The user finished adjusting a parameter (at most one per control per minute); the value is not sent.",
+      "props": {
+        "control": {}
+      }
+    },
+    "preset_loaded": {
+      "label": "Preset loaded",
+      "description": "A settings preset or settings file was loaded; Memo Upscale has no factory presets so it is always a user one.",
+      "props": {
+        "source": {
+          "values": {
+            "user": "Their own, a file or a link"
+          }
+        }
+      }
+    },
+    "audio_context": {
+      "label": "Audio set-up",
+      "description": "The audio setup the host is running the plugin at.",
+      "props": {
+        "sample_rate": {},
+        "block_size": {},
+        "channels": {}
+      }
+    },
+    "config_snapshot": {
+      "label": "Settings snapshot",
+      "description": "An hourly snapshot of the control settings and instance health; see config_snapshot_keys.",
+      "props": {
+        "fmt": {},
+        "instrument": {},
+        "target": {},
+        "curve": {},
+        "user_voicing": {},
+        "depth": {},
+        "tilt": {},
+        "nr": {},
+        "nr_off": {},
+        "nr_learn": {},
+        "bleed": {},
+        "bleed_taps": {},
+        "bleed_rate": {},
+        "bleed_align": {},
+        "bleed_frz": {},
+        "mono": {},
+        "out_db": {},
+        "sc_live": {},
+        "bleed_red": {},
+        "surface": {},
+        "ui_lang": {}
+      }
+    },
+    "perf_sample": {
+      "label": "Load sample",
+      "description": "An hourly health reading of the instance (throttled once per hour).",
+      "props": {
+        "cpu_pct": {},
+        "xruns": {},
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "link_click": {
+      "label": "Link opened",
+      "description": "The user clicked a link or button that opens a web page.",
+      "props": {
+        "target": {},
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "view_changed": {
+      "label": "View changed",
+      "description": "The user moved the scope's speed or zoom dial (view state, at most one per dial per minute).",
+      "props": {
+        "control": {},
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "history_used": {
+      "label": "Undo or redo",
+      "description": "The user used undo or redo in the window (coalesced to one per 10 s).",
+      "props": {
+        "action": {
+          "values": {
+            "undo": "Undo",
+            "redo": "Redo"
+          }
+        },
+        "via": {
+          "values": {
+            "key": "Key",
+            "shortcut": "Shortcut"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "menu_opened": {
+      "label": "Menu opened",
+      "description": "A popup menu in the window was opened.",
+      "props": {
+        "menu": {
+          "values": {
+            "voices": "Voices",
+            "presets": "Presets"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "menu_dismissed": {
+      "label": "Menu dismissed",
+      "description": "A popup menu was closed without choosing anything.",
+      "props": {
+        "menu": {
+          "values": {
+            "voices": "Voices",
+            "presets": "Presets"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "menu_action": {
+      "label": "Menu action",
+      "description": "The user chose an item from the voices or presets menu that does not load or save anything.",
+      "props": {
+        "menu": {
+          "values": {
+            "voices": "Voices",
+            "presets": "Presets"
+          }
+        },
+        "action": {
+          "values": {
+            "howto": "Howto",
+            "reveal": "Reveal",
+            "rescan": "Rescan",
+            "stock": "Stock"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "dialog_cancelled": {
+      "label": "Dialog cancelled",
+      "description": "A file chooser was backed out of without picking a file.",
+      "props": {
+        "dialog": {
+          "values": {
+            "voicing_file": "Voicing file",
+            "voicing_ir": "Voicing ir",
+            "preset_save": "Preset save",
+            "preset_export": "Preset export",
+            "preset_import": "Preset import",
+            "open_file": "Open file"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "voicing_loaded": {
+      "label": "Voicing loaded",
+      "description": "A voice file (.json) was imported and activated.",
+      "props": {
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "voicing_load_failed": {
+      "label": "Voicing load failed",
+      "description": "Importing a voice file failed.",
+      "props": {
+        "reason": {
+          "values": {
+            "missing": "Missing",
+            "no_voicing": "No voicing",
+            "copy_failed": "Copy failed"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "voicing_from_ir": {
+      "label": "Voicing from ir",
+      "description": "A voice was made from an impulse response (.wav) and activated.",
+      "props": {
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "voicing_from_ir_failed": {
+      "label": "Voicing from ir failed",
+      "description": "Making a voice from an impulse response failed.",
+      "props": {
+        "reason": {
+          "values": {
+            "missing": "Missing",
+            "unreadable": "Unreadable",
+            "too_short": "Too short",
+            "write_failed": "Write failed",
+            "other": "Other"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "user_voice_selected": {
+      "label": "User voice selected",
+      "description": "A user-made voice became the active voice (its name is never sent).",
+      "props": {
+        "via": {
+          "values": {
+            "import": "Import",
+            "ir": "Ir",
+            "menu": "Menu"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "preset_saved": {
+      "label": "Preset saved",
+      "description": "A preset or settings file was saved.",
+      "props": {
+        "via": {
+          "values": {
+            "save": "Save",
+            "export": "Export"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "preset_save_failed": {
+      "label": "Preset save failed",
+      "description": "Saving a preset or settings file failed.",
+      "props": {
+        "via": {
+          "values": {
+            "save": "Save",
+            "export": "Export"
+          }
+        },
+        "reason": {
+          "values": {
+            "write_failed": "Write failed"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "preset_load_failed": {
+      "label": "Preset load failed",
+      "description": "Loading a preset or settings file failed.",
+      "props": {
+        "via": {
+          "values": {
+            "list": "List",
+            "import": "Import"
+          }
+        },
+        "reason": {
+          "values": {
+            "not_a_preset": "Not a preset"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "update_offered": {
+      "label": "Update offered",
+      "description": "The window showed that a newer version is available (at most once per 6 hours).",
+      "props": {
+        "to": {},
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "sys_copy": {
+      "label": "System info copied",
+      "description": "The user copied the SYS panel stats to the clipboard for a bug report.",
+      "props": {
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "menu_command": {
+      "label": "Menu command",
+      "description": "A menu-bar command was run in the standalone app.",
+      "props": {
+        "id": {
+          "values": {
+            "open": "Open",
+            "save": "Save",
+            "undo": "Undo",
+            "redo": "Redo",
+            "play": "Play",
+            "bypass": "Bypass",
+            "audio_settings": "Audio settings",
+            "control_port": "Control port",
+            "copy_address": "Copy address",
+            "copy_claude": "Copy claude",
+            "about": "About",
+            "manual": "Manual",
+            "other": "Other",
+            "recent_clear": "Recent clear",
+            "output_follow": "Output follow",
+            "output_choose": "Output choose"
+          }
+        },
+        "via": {
+          "values": {
+            "menu": "Menu",
+            "key": "Key",
+            "other": "Other"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "control_port": {
+      "label": "AI control port",
+      "description": "The user switched the app's local AI control port off or on, or it failed to start.",
+      "props": {
+        "action": {
+          "values": {
+            "off": "Off",
+            "on": "On",
+            "failed": "Failed"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "control_call": {
+      "label": "AI control call",
+      "description": "A tool call arrived on the app's local AI control port; arguments and results are never sent.",
+      "props": {
+        "tool": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ok": {
+          "values": {
+            "0": "0",
+            "1": "1"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "file_opened": {
+      "label": "File opened",
+      "description": "A recording was opened in the app.",
+      "props": {
+        "ext": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "seconds": {},
+        "via": {
+          "values": {
+            "dialog": "Dialog",
+            "recent": "Recent",
+            "drop": "Drop",
+            "launch": "Launch",
+            "control": "Control"
+          }
+        },
+        "decoded": {
+          "values": {
+            "0": "0",
+            "1": "1"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "file_open_failed": {
+      "label": "File open failed",
+      "description": "A recording could not be opened in the app.",
+      "props": {
+        "ext": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "via": {
+          "values": {
+            "dialog": "Dialog",
+            "recent": "Recent",
+            "drop": "Drop",
+            "launch": "Launch",
+            "control": "Control"
+          }
+        },
+        "reason": {
+          "values": {
+            "busy": "Busy",
+            "unreadable": "Unreadable",
+            "missing": "Missing"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "playback_started": {
+      "label": "Playback started",
+      "description": "Playback was started in the app.",
+      "props": {
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "audio_settings_opened": {
+      "label": "Audio settings opened",
+      "description": "The app's audio settings window was opened.",
+      "props": {
+        "via": {
+          "values": {
+            "menu": "Menu",
+            "output_menu": "Output menu"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "output_selected": {
+      "label": "Output selected",
+      "description": "An audio output was chosen in the app (the device name is never sent).",
+      "props": {
+        "mode": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "output_failed": {
+      "label": "Output failed",
+      "description": "Choosing an audio output failed in the app.",
+      "props": {
+        "mode": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "save_cancelled": {
+      "label": "Save cancelled",
+      "description": "The save flow was backed out of in the app.",
+      "props": {
+        "stage": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "file_saved": {
+      "label": "File saved",
+      "description": "A processed recording was saved by the app.",
+      "props": {
+        "format": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "bits": {
+          "unit": "bits"
+        },
+        "rate": {
+          "unit": "Hz"
+        },
+        "seconds": {},
+        "via": {
+          "values": {
+            "dialog": "Dialog",
+            "control": "Control"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    },
+    "file_save_failed": {
+      "label": "File save failed",
+      "description": "Saving a processed recording failed in the app.",
+      "props": {
+        "format": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "via": {
+          "values": {
+            "dialog": "Dialog",
+            "control": "Control"
+          }
+        },
+        "reason": {
+          "values": {
+            "unreadable": "Unreadable",
+            "convert_failed": "Convert failed",
+            "write_failed": "Write failed",
+            "writer_failed": "Writer failed",
+            "other": "Other"
+          }
+        },
+        "surface": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        },
+        "ui_lang": {
+          "description": "Arrives as \"other\" on this project: the plugin does not pass this text on.",
+          "values": {
+            "other": "Not passed on"
+          }
+        }
+      }
+    }
+  },
+  "props": {
+    "from": {
+      "label": "From version",
+      "type": "string"
+    },
+    "seconds": {
+      "label": "Seconds",
+      "type": "number",
+      "unit": "seconds",
+      "summary": "average"
+    },
+    "reason": {
+      "label": "Reason",
+      "type": "string"
+    },
+    "stage": {
+      "label": "Stage",
+      "type": "string"
+    },
+    "panel": {
+      "label": "Panel",
+      "type": "string",
+      "values": {
+        "sys": "Settings (SYS)",
+        "consent": "Consent",
+        "open-stats": "Sharing question"
+      }
+    },
+    "control": {
+      "label": "Control",
+      "type": "string",
+      "description": "The parameter IDs control_changed carries.",
+      "values": {
+        "instrument": "Instrument",
+        "target": "Target",
+        "depth": "Depth",
+        "tilt": "Tilt",
+        "nr": "Denoise",
+        "nrOffset": "Denoise Threshold",
+        "nrLearn": "Learn Noise Floor",
+        "bleed": "Bleed Cancel",
+        "bleedTaps": "Bleed Length",
+        "bleedRate": "Bleed Adapt Rate",
+        "bleedDelay": "Bleed Align",
+        "bleedFreeze": "Freeze Bleed Filter",
+        "mono": "Mono Fold",
+        "output": "Output",
+        "phase": "Phase Flip",
+        "bypass": "Bypass"
+      }
+    },
+    "source": {
+      "label": "Source",
+      "type": "string"
+    },
+    "sample_rate": {
+      "label": "Sample rate",
+      "type": "number",
+      "unit": "hz",
+      "summary": "breakdown"
+    },
+    "block_size": {
+      "label": "Block size",
+      "type": "number",
+      "unit": "samples",
+      "summary": "breakdown"
+    },
+    "channels": {
+      "label": "Channels",
+      "type": "number",
+      "summary": "breakdown"
+    },
+    "cpu_pct": {
+      "label": "Processor load",
+      "type": "number",
+      "unit": "percent",
+      "summary": "average"
+    },
+    "xruns": {
+      "label": "Dropouts",
+      "type": "number",
+      "summary": "sum"
+    },
+    "surface": {
+      "label": "Surface",
+      "type": "string"
+    },
+    "ui_lang": {
+      "label": "Interface language",
+      "type": "string"
+    },
+    "target": {
+      "label": "Link",
+      "type": "string",
+      "values": {
+        "update-link": "Update link",
+        "update-download": "Update download",
+        "feedback": "Ideas",
+        "survey": "Listener survey",
+        "docs": "Manual",
+        "privacy": "Privacy policy",
+        "privacy-open-stats": "Privacy policy (sharing question)",
+        "privacy-notice": "Privacy notice",
+        "listen-menu": "Listen menu",
+        "listen-spotify": "Listen: Spotify",
+        "listen-apple": "Listen: Apple Music",
+        "listen-youtube": "Listen: YouTube",
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "youtube": "YouTube",
+        "spotify": "Spotify",
+        "apple": "Apple Music",
+        "site": "Box Of Rules site",
+        "support": "Support"
+      }
+    },
+    "action": {
+      "label": "Action",
+      "type": "string"
+    },
+    "via": {
+      "label": "From",
+      "type": "string"
+    },
+    "menu": {
+      "label": "Menu",
+      "type": "string"
+    },
+    "dialog": {
+      "label": "Dialog",
+      "type": "string"
+    },
+    "to": {
+      "label": "To version",
+      "type": "string"
+    },
+    "id": {
+      "label": "Id",
+      "type": "string"
+    },
+    "tool": {
+      "label": "Tool",
+      "type": "string"
+    },
+    "ok": {
+      "label": "Ok",
+      "type": "number"
+    },
+    "ext": {
+      "label": "Ext",
+      "type": "string"
+    },
+    "decoded": {
+      "label": "Decoded",
+      "type": "number"
+    },
+    "mode": {
+      "label": "Mode",
+      "type": "string"
+    },
+    "format": {
+      "label": "Format",
+      "type": "string"
+    },
+    "bits": {
+      "label": "Bits",
+      "type": "number"
+    },
+    "rate": {
+      "label": "Rate",
+      "type": "number"
+    }
+  },
+  "parts": [
+    "controls.json"
+  ]
+}
